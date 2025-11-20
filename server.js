@@ -27,11 +27,28 @@ app.get("/api/fun-fact", async (req, res) => {
     
     //extract only the text of the fact
     const factText = response.data.text;
-    res.json({ fact:factText });
+    res.json({ fact: factText });
 } catch (error) {
+    // console.error("Error fetching fun fact:", error.message);
+    
+    // if (error.response) {
+    //   console.log(
+    //     "API Error:",
+    //     error.response.status,
+    //     error.response.data,
+    //     error.message,
+    //   );
+    //   res
+    //     .status(error.response.status)
+    //     .json({ message: "Error fetching data from external API." });
+    // } else {
+    //   console.error("Network Error:", error.message);
 
-    res.status(500).json({ error: "Could not fetch fun fact"});
-}
+
+    // If something goes wrong, send error response
+    res.status(500).json({ message: "Could not fetch fun fact"});
+    }
+
 });
 
 
